@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piring Sehat</title>
+<meta name="description" content="Panduan makanan sehat: Isi Piringku, daftar bahan makanan bergizi, kalkulator BMI, dan menu seminggu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#beranda"><span class="brand-dot"></span>Piring Sehat</a>
+    <nav aria-label="Navigasi utama">
+      <ul id="navList">
+        <li><a class="link" href="#piring">Isi Piringku</a></li>
+        <li><a class="link" href="#makanan">Daftar Makanan</a></li>
+        <li><a class="link" href="#bmi">Kalkulator BMI</a></li>
+        <li><a class="link" href="#menu">Menu Seminggu</a></li>
+        <li><a class="link" href="#tips">Tips</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap">◐</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Panduan gizi seimbang</span>
+        <h1>Makan enak, tubuh <em>sehat</em>, tanpa ribet.</h1>
+        <p class="lead">Mulai dari piring makanmu. Pelajari porsi yang pas, kenali bahan makanan bergizi di sekitar kita, dan susun menu harian yang mudah dijalani.</p>
+        <a href="#piring" class="btn btn-primary">Mulai belajar</a>
+        <a href="#bmi" class="btn btn-ghost">Cek BMI</a>
+        <div class="hero-stats">
+          <div><strong>400 g</strong><span>sayur dan buah per hari</span></div>
+          <div><strong>8 gelas</strong><span>air putih per hari</span></div>
+          <div><strong>150 menit</strong><span>aktivitas fisik per minggu</span></div>
+        </div>
+      </div>
+      <div class="plate-box" id="piring">
+        <div class="plate" role="img" aria-label="Diagram Isi Piringku: sayuran sepertiga, makanan pokok sepertiga, lauk pauk seperenam, buah seperenam">
+          <div class="plate-center">Isi<br>Piringku<small>porsi sekali makan</small></div>
+        </div>
+        <ul class="legend">
+          <li><i style="background:var(--green)"></i>Sayuran (1/3)</li>
+          <li><i style="background:#d9a441"></i>Makanan pokok (1/3)</li>
+          <li><i style="background:var(--carrot)"></i>Lauk pauk (1/6)</li>
+          <li><i style="background:#e0568a"></i>Buah (1/6)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR MAKANAN -->
+  <section id="makanan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Bahan makanan</span>
+        <h2>Pilih bahan yang bergizi</h2>
+        <p>Saring berdasarkan kelompok atau cari nama bahannya. Kalori adalah perkiraan per 100 gram.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filter kelompok makanan"></div>
+        <input class="search" id="cari" type="search" placeholder="Cari bahan makanan..." aria-label="Cari bahan makanan">
+      </div>
+      <div class="grid" id="foodGrid" aria-live="polite"></div>
+      <p class="note">Nilai kalori bersifat perkiraan dan dapat berbeda menurut cara memasak dan jenis bahan.</p>
+    </div>
+  </section>
+
+  <!-- BMI -->
+  <section id="bmi">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Alat bantu</span>
+        <h2>Kalkulator Indeks Massa Tubuh</h2>
+        <p>BMI memberi gambaran kasar status berat badan. Hasilnya bukan diagnosis medis.</p>
+      </div>
+      <div class="bmi-box">
+        <form class="panel" id="bmiForm" novalidate>
+          <div class="field">
+            <label for="berat">Berat badan (kg)</label>
+            <input id="berat" type="number" inputmode="decimal" min="10" max="300" step="0.1" placeholder="contoh: 58" required>
+          </div>
+          <div class="field">
+            <label for="tinggi">Tinggi badan (cm)</label>
+            <input id="tinggi" type="number" inputmode="decimal" min="80" max="250" step="0.1" placeholder="contoh: 165" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Hitung BMI</button>
+        </form>
+        <div class="panel" id="bmiHasil" aria-live="polite">
+          <span style="color:var(--muted)">Isi berat dan tinggi badan, lalu tekan Hitung BMI.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SEMINGGU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contoh menu</span>
+        <h2>Menu sehat seminggu</h2>
+        <p>Pilih hari untuk melihat ide sarapan, makan siang, dan makan malam dengan bahan yang mudah ditemukan.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Pilih hari"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Kebiasaan kecil</span>
+        <h2>Tips hidup sehat sehari-hari</h2>
+      </div>
+      <div class="tips">
+        <div class="tip"><b>1</b><div><h3>Sarapan setiap hari</h3><p>Pilih karbohidrat kompleks dan protein agar energi stabil sampai siang.</p></div></div>
+        <div class="tip"><b>2</b><div><h3>Kurangi gula, garam, lemak</h3><p>Batasi minuman manis dan gorengan. Baca label kemasan sebelum membeli.</p></div></div>
+        <div class="tip"><b>3</b><div><h3>Minum air putih cukup</h3><p>Bawa botol minum sendiri supaya mudah mengingat dan menghitungnya.</p></div></div>
+        <div class="tip"><b>4</b><div><h3>Bergerak teratur</h3><p>Jalan kaki 30 menit, naik tangga, atau olahraga ringan yang kamu sukai.</p></div></div>
+        <div class="tip"><b>5</b><div><h3>Tidur cukup</h3><p>Orang dewasa umumnya butuh 7 sampai 9 jam tidur agar nafsu makan tetap seimbang.</p></div></div>
+        <div class="tip"><b>6</b><div><h3>Makan perlahan</h3><p>Kunyah dengan baik dan berhenti saat kenyang, bukan saat piring habis.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Niken Aurellia &copy; <span id="tahun"></span>. Informasi ini bersifat edukasi dan tidak menggantikan saran ahli gizi atau dokter.</p>
+  </div>
+</footer>
+
+<script src="script/script.js"></script>
+</body>
+</html>
